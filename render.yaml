@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: devops-cicd-demo
+    runtime: docker
+    dockerfilePath: ./docker/Dockerfile
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: ASPNETCORE_ENVIRONMENT
+        value: Production
+      - key: BUILD_NUMBER
+        generateValue: true
